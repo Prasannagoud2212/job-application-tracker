@@ -21,6 +21,9 @@ app.use('/api', healthRoutes);
 const applicationRoutes = require('./routes/applicationRoutes');
 app.use('/api/applications', applicationRoutes);
 
+const authRoutes = require('./routes/authRoutes');
+app.use('/api/auth', authRoutes);
+
 // Catch-all for unmatched routes
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });

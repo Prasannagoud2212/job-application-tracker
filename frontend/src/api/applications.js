@@ -1,77 +1,79 @@
+
 const BASE_URL = 'http://localhost:5000/api/applications';
+
+// Get the login token
+function getAuthHeaders() {
+  const token = localStorage.getItem('token');
+
+  return {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${token}`
+  };
+}
 
 async function handleResponse(response) {
   if (!response.ok) {
     let errorMessage = `HTTP ${response.status}`;
+
     try {
       const errorData = await response.json();
-      if (errorData?.error) {
-        errorMessage = errorData.error;
-      }
+      errorMessage = errorData?.error || errorData?.message || errorMessage;
     } catch {
-      // ignore JSON parse failure; use status text below
+      // Ignore JSON parsing errors
     }
+
     throw new Error(errorMessage);
   }
+
   return response.json();
 }
 
-/**
- * GET all applications
- * @returns {Promise<Array>}
- */
+// Get all applications
 export async function getApplications() {
-  const response = await fetch(BASE_URL);
+  const response = await fetch(BASE_URL, {
+    headers: getAuthHeaders()
+  });
+
   return handleResponse(response);
 }
 
-/**
- * GET one application by ID
- * @param {string} id
- * @returns {Promise<Object>}
- */
+// Get one application by ID
 export async function getApplicationById(id) {
-  const response = await fetch(`${BASE_URL}/${id}`);
+  const response = await fetch(`${BASE_URL}/${id}`, {
+    headers: getAuthHeaders()
+  });
+
   return handleResponse(response);
 }
 
-/**
- * POST a new application
- * @param {Object} data
- * @returns {Promise<Object>} created application
- */
+// Create application
 export async function createApplication(data) {
   const response = await fetch(BASE_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getAuthHeaders(),
     body: JSON.stringify(data)
   });
+
   return handleResponse(response);
 }
 
-/**
- * PUT update an existing application
- * @param {string} id
- * @param {Object} data
- * @returns {Promise<Object>} updated application
- */
+// Update application
 export async function updateApplication(id, data) {
   const response = await fetch(`${BASE_URL}/${id}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getAuthHeaders(),
     body: JSON.stringify(data)
   });
+
   return handleResponse(response);
 }
 
-/**
- * DELETE an application
- * @param {string} id
- * @returns {Promise<Object>} backend's JSON response
- */
+// Delete application
 export async function deleteApplication(id) {
   const response = await fetch(`${BASE_URL}/${id}`, {
-    method: 'DELETE'
+    method: 'DELETE',
+    headers: getAuthHeaders()
   });
+
   return handleResponse(response);
 }

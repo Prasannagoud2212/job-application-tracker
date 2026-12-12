@@ -20,6 +20,140 @@ const initialFormData = {
   notes: ''
 }
 
+// Login and Sign Up component
+function AuthPage({ onLogin }) {
+  const [isSignup, setIsSignup] = useState(false)
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    setError('')
+
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/auth/${isSignup ? 'signup' : 'login'}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(
+            isSignup ? { name, email, password } : { email, password }
+          )
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Authentication failed')
+      }
+
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
+
+      onLogin(data.user)
+    } catch (err) {
+      setError(err.message || 'Something went wrong')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-logo">▣</div>
+
+        <h1>Job Application Tracker</h1>
+        <p className="auth-subtitle">Manage your career journey</p>
+
+        <h2>{isSignup ? 'Create Account' : 'Welcome Back'}</h2>
+
+        <p className="auth-description">
+          {isSignup
+            ? 'Create an account to get started.'
+            : 'Login to manage your applications.'}
+        </p>
+
+        <form onSubmit={handleSubmit}>
+          {isSignup && (
+            <div className="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                placeholder="Enter your full name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </div>
+          )}
+
+          <div className="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              minLength={6}
+              required
+            />
+          </div>
+
+          {error && <p className="error">{error}</p>}
+
+          <button
+            type="submit"
+            className="btn-primary auth-submit"
+            disabled={loading}
+          >
+            {loading
+              ? 'Please wait...'
+              : isSignup
+                ? 'Create Account'
+                : 'Login'}
+          </button>
+        </form>
+
+        <p className="auth-switch">
+          {isSignup
+            ? 'Already have an account?'
+            : "Don't have an account?"}
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsSignup((prev) => !prev)
+              setError('')
+            }}
+          >
+            {isSignup ? 'Login' : 'Sign Up'}
+          </button>
+        </p>
+      </div>
+    </div>
+  )
+}
+
+// Application form
 function ApplicationForm({ application, onSuccess, onCancel }) {
   const [formData, setFormData] = useState(() => ({
     ...initialFormData,
@@ -161,6 +295,7 @@ function formatDate(date) {
   return date ? new Date(date).toLocaleDateString() : '-'
 }
 
+// Dashboard component
 function Dashboard({ applications, statusCounts, loading, error, onViewAll }) {
   const recentApplications = applications.slice(0, 3)
 
@@ -198,6 +333,7 @@ function Dashboard({ applications, statusCounts, loading, error, onViewAll }) {
                 <th>Applied Date</th>
               </tr>
             </thead>
+
             <tbody>
               {recentApplications.map((app) => (
                 <tr key={app._id}>
@@ -223,20 +359,21 @@ function Dashboard({ applications, statusCounts, loading, error, onViewAll }) {
           </table>
         )}
 
-        <div className="table-header">
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={onViewAll}
-          >
-            View All Applications
-          </button>
-        </div>
+      <div className="view-all-container">
+  <button
+    type="button"
+    className="view-all-link"
+    onClick={onViewAll}
+  >
+    View All Applications <span>→</span>
+  </button>
+</div>
       </section>
     </section>
   )
 }
 
+// Applications page
 function ApplicationsPage({
   applications,
   loading,
@@ -412,8 +549,9 @@ function ApplicationsPage({
   )
 }
 
+// Sidebar component
 
-function Sidebar({ currentPage, onNavigate }) {
+function Sidebar({ currentPage, onNavigate, user, onLogout }) {
   return (
     <aside className="sidebar">
       <nav>
@@ -435,11 +573,33 @@ function Sidebar({ currentPage, onNavigate }) {
           Applications
         </button>
       </nav>
+
+      
+<div className="sidebar-profile">
+  <div className="profile-user">
+    <div className="profile-avatar">
+      {user?.name?.charAt(0).toUpperCase()}
+    </div>
+    <span className="profile-name">{user?.name}</span>
+  </div>
+
+  <button
+    type="button"
+    className="profile-logout"
+    onClick={onLogout}
+  >
+    <span>⇥</span>
+    Logout
+  </button>
+</div>
+
     </aside>
   )
 }
 
-function Header() {
+// Header component
+
+function Header({ onMenuClick, menuOpen }) {
   return (
     <header className="header">
       <div className="brand">
@@ -449,15 +609,46 @@ function Header() {
           <p>Manage your career journey</p>
         </div>
       </div>
+
+      <button
+        type="button"
+        className="menu-toggle"
+        onClick={onMenuClick}
+        aria-label="Toggle navigation"
+      >
+        {menuOpen ? '×' : '☰'}
+      </button>
     </header>
   )
 }
 
+
+// Main App component
 function App() {
+  const [token, setToken] = useState(
+    () => localStorage.getItem('token')
+  )
+
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem('user')
+    return savedUser ? JSON.parse(savedUser) : null
+  })
+
   const [currentPage, setCurrentPage] = useState('dashboard')
+  const [menuOpen, setMenuOpen] = useState(false)
   const [applications, setApplications] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  const handleLogout = () => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    setToken(null)
+    setUser(null)
+    setApplications([])
+    setCurrentPage('dashboard')
+    setError('')
+  }
 
   const fetchApplications = async () => {
     try {
@@ -466,14 +657,33 @@ function App() {
       setError('')
     } catch (err) {
       setError(err.message || 'Failed to load applications.')
+
+      if (
+        err.message.includes('401') ||
+        err.message.toLowerCase().includes('token')
+      ) {
+        handleLogout()
+      }
     } finally {
       setLoading(false)
     }
   }
 
   useEffect(() => {
-    fetchApplications()
-  }, [])
+    if (token) {
+      setLoading(true)
+      fetchApplications()
+    } else {
+      setApplications([])
+      setLoading(false)
+    }
+  }, [token])
+
+  const handleLogin = (loggedInUser) => {
+    setToken(localStorage.getItem('token'))
+    setUser(loggedInUser)
+    setCurrentPage('dashboard')
+  }
 
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
@@ -498,15 +708,64 @@ function App() {
     Rejected: applications.filter((a) => a.status === 'Rejected').length
   }
 
+  if (!token) {
+    return <AuthPage onLogin={handleLogin} />
+  }
+
   return (
     <div className="app-container">
-      <Header />
+    <Header
+  onMenuClick={() => setMenuOpen((prev) => !prev)}
+  menuOpen={menuOpen}
+/>
+{menuOpen && (
+  <div className="mobile-navigation">
+
+      <div className="mobile-profile">
+      <span className="profile-avatar">
+        {user?.name?.charAt(0).toUpperCase()}
+      </span>
+      <span>{user?.name}</span>
+    </div>
+
+    <button
+      type="button"
+      onClick={() => {
+        setCurrentPage('dashboard')
+        setMenuOpen(false)
+      }}
+    >
+      ⌂ Dashboard
+    </button>
+
+    <button
+      type="button"
+      onClick={() => {
+        setCurrentPage('applications')
+        setMenuOpen(false)
+      }}
+    >
+      ▤ Applications
+    </button>
+
+  
+    <button
+      type="button"
+      className="mobile-logout"
+      onClick={handleLogout}
+    >
+      ⇥ Logout
+    </button>
+  </div>
+)}
 
       <div className="layout">
-        <Sidebar
-          currentPage={currentPage}
-          onNavigate={setCurrentPage}
-        />
+       <Sidebar
+  currentPage={currentPage}
+  onNavigate={setCurrentPage}
+  user={user}
+  onLogout={handleLogout}
+/>
 
         <main className="main-content">
           {currentPage === 'dashboard' ? (
