@@ -1,5 +1,5 @@
 
-const BASE_URL = 'http://localhost:5000/api/applications';
+const BASE_URL = 'https://job-application-tracker-api-cux2.onrender.com/api/applications';
 
 // Get the login token
 function getAuthHeaders() {

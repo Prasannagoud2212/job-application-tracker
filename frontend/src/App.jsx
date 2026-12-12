@@ -36,7 +36,7 @@ function AuthPage({ onLogin }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/auth/${isSignup ? 'signup' : 'login'}`,
+        `https://job-application-tracker-api-cux2.onrender.com/api/auth/${isSignup ? 'signup' : 'login'}`,
         {
           method: 'POST',
           headers: {
