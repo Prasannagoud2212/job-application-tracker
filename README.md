@@ -143,6 +143,13 @@ I used the Code0 VS Code extension during the development of this project to get
 ### Add Application
 ![Add Application](screenshots/add-application.png)
 
+## Known Limitations
+
+- Password reset is not currently available.
+- Email verification is not implemented.
+- Application reminders are not supported.
+- Exporting application details is not available.
+
 ## Future Enhancements
 
 - Application reminders
