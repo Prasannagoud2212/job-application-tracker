@@ -16,17 +16,17 @@ I developed this application to manage and track job applications in one place. 
 
 ## Technologies Used
 
-**Frontend:** React.js, JavaScript, HTML, CSS
+Frontend: React.js, JavaScript, HTML, CSS
 
-**Backend:** Node.js, Express.js
+Backend: Node.js, Express.js
 
-**Database:** MongoDB, Mongoose
+Database: MongoDB, Mongoose
 
-**Authentication:** JWT, bcryptjs
+Authentication:JWT, bcryptjs
 
-**API Integration:** Fetch API
+API Integration:Fetch API
 
-**Tools:** VS Code, Postman, Git, GitHub, Code0
+Tools: VS Code, Postman, Git, GitHub, Code0
 
 ## Application Status
 
@@ -39,47 +39,57 @@ The application supports four job statuses:
 
 ## Getting Started
 
-To run this project on your system, follow these steps.
-
 ### Backend Setup
 
-Open the backend folder in the terminal and install the dependencies:
+1. Open the project folder in VS Code.
+2. Open the terminal and run:
 
-```bash
-npm install
-```
+   ```bash
+   cd backend
+   ```
 
-Create a `.env` file inside the backend folder and add your configuration:
+3. Install the required packages:
 
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-```
+   ```bash
+   npm install
+   ```
 
-Start the backend server:
+4. Create a `.env` file inside the backend folder and add:
 
-```bash
-npm run dev
-```
+   ```env
+   PORT=5000
+   MONGO_URI=your_mongodb_connection_string
+   JWT_SECRET=your_secret_key
+   ```
+
+5. Start the backend server:
+
+   ```bash
+   npm run dev
+   ```
 
 ### Frontend Setup
 
-Open another terminal and go to the frontend folder.
+1. Open another terminal in VS Code.
+2. Go to the frontend folder:
 
-Install the dependencies:
+   ```bash
+   cd frontend
+   ```
 
-```bash
-npm install
-```
+3. Install the required packages:
 
-Start the frontend:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-```
+4. Start the frontend:
 
-Open the local URL displayed in the terminal.
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL shown in the terminal to use the application.
 
 ## API Details
 
@@ -98,10 +108,10 @@ Application APIs require a valid login token.
 
 The project is developed using the MERN stack.
 
-- **React:** Handles the user interface and application pages.
-- **Node.js and Express.js:** Handle backend logic and API requests.
-- **MongoDB:** Stores user details and job application records.
-- **JWT:** Protects application APIs and manages user authentication.
+- React: Handles the user interface and application pages.
+- Node.js and Express.js:** Handle backend logic and API requests.
+- MongoDB: Stores user details and job application records.
+- JWT: Protects application APIs and manages user authentication.
 
 The frontend communicates with the backend through REST APIs. The backend handles requests and interacts with MongoDB to store and retrieve data.
 
@@ -110,14 +120,14 @@ The frontend communicates with the backend through REST APIs. The backend handle
 I used the Code0 VS Code extension during the development of this project to get assistance with planning, backend development and debugging.
 
 ### 1. Project Planning and Structure
-- **Code0 assistance:** Helped me plan the MERN application structure and understand how the frontend and backend should work together.
-- **My verification:** I reviewed the suggested structure and checked the folders and files in VS Code.
-- **Outcome:** Set up the frontend and backend separately.
+- Code0 assistance: Helped me plan the MERN application structure and understand how the frontend and backend should work together.
+- My verification: I reviewed the suggested structure and checked the folders and files in VS Code.
+- Outcome: Set up the frontend and backend separately.
 
 ### 2. Backend Setup and API Development
-- **Code0 assistance:** Helped with Express server setup, MongoDB connection and creating API routes.
-- **My verification:** I started the backend server and checked whether the MongoDB connection was successful.
-- **Outcome:** The backend was running and connected to MongoDB.
+- Code0 assistance: Helped with Express server setup, MongoDB connection and creating API routes.
+- My verification: I started the backend server and checked whether the MongoDB connection was successful.
+- Outcome: The backend was running and connected to MongoDB.
 
 ### 3. CRUD Operations
 - **Code0 assistance:** Helped implement APIs to add, view, update and delete job applications.
@@ -125,9 +135,9 @@ I used the Code0 VS Code extension during the development of this project to get
 - **Outcome:** The application supports all four CRUD operations.
 
 ### 4. Debugging and Validation
-- **Code0 assistance:** Helped identify and fix API validation and error-handling issues.
-- **My verification:** I tested missing fields, invalid status values, invalid application IDs and whitespace-only company names using Postman.
-- **Outcome:** The APIs returned appropriate error responses, and valid application records were saved successfully.
+- Code0 assistance: Helped identify and fix API validation and error-handling issues.
+- My verification: I tested missing fields, invalid status values, invalid application IDs and whitespace-only company names using Postman.
+- Outcome:The APIs returned appropriate error responses, and valid application records were saved successfully.
 
 ## Screenshots
 
