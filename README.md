@@ -109,7 +109,7 @@ Application APIs require a valid login token.
 The project is developed using the MERN stack.
 
 - React: Handles the user interface and application pages.
-- Node.js and Express.js:** Handle backend logic and API requests.
+- Node.js and Express.js: Handle backend logic and API requests.
 - MongoDB: Stores user details and job application records.
 - JWT: Protects application APIs and manages user authentication.
 
@@ -130,9 +130,9 @@ I used the Code0 VS Code extension during the development of this project to get
 - Outcome: The backend was running and connected to MongoDB.
 
 ### 3. CRUD Operations
-- **Code0 assistance:** Helped implement APIs to add, view, update and delete job applications.
-- **My verification:** I tested the API operations using Postman and checked whether the changes were saved in MongoDB.
-- **Outcome:** The application supports all four CRUD operations.
+- Code0 assistance: Helped implement APIs to add, view, update and delete job applications.
+- My verification: I tested the API operations using Postman and checked whether the changes were saved in MongoDB.
+- Outcome: The application supports all four CRUD operations.
 
 ### 4. Debugging and Validation
 - Code0 assistance: Helped identify and fix API validation and error-handling issues.
